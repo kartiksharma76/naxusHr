@@ -1,0 +1,34 @@
+===========================================================
+NexusHR - Day 3 Progress and Challenges Report
+===========================================================
+
+[ DAY 3: AUTHENTICATION & SECURITY ARCHITECTURE ]
+-----------------------------------------------------------
+Work Completed:
+1. Spring Security & JWT Setup:
+   - Added JJWT (Java JWT) dependencies to the backend `pom.xml`.
+   - Created `UserRepository` to fetch users by email from the database.
+   - Configured `SecurityConfig` with stateless session management and BCrypt password encryption.
+
+2. Security Components Implemented:
+   - `JwtUtils`: Utility class for generating and validating JWT tokens.
+   - `JwtAuthEntryPoint`: Handles unauthorized access (401 errors).
+   - `JwtAuthFilter`: Intercepts API requests to validate the JWT token.
+   - `CustomUserDetails` & `CustomUserDetailsService`: Connects Spring Security to our MySQL User entity.
+
+3. Authentication DTOs, Service & Controller:
+   - Created Data Transfer Objects: `AuthRequest`, `AuthResponse`, and `RegisterRequest`.
+   - Implemented `AuthService` containing the business logic for user registration and authentication.
+   - Created `AuthController` exposing public endpoints:
+     - `POST /api/auth/register`: To register new users.
+     - `POST /api/auth/login`: To authenticate users and return a JWT token.
+
+[ CHALLENGES FACED & RESOLVED ]
+-----------------------------------------------------------
+1. Spring Security 6 Configuration Changes:
+   - Challenge: Spring Security 6 deprecated the old `WebSecurityConfigurerAdapter` and changed how `DaoAuthenticationProvider` handles `UserDetailsService` injections. Using the empty constructor caused compilation errors.
+   - Solution: Refactored `SecurityConfig` to directly pass `CustomUserDetailsService` into the `DaoAuthenticationProvider` constructor, fixing the compilation error and adhering to modern Spring Security 6 standards.
+
+===========================================================
+Status: Ready for Day 4 (Frontend Authentication Integration)
+===========================================================

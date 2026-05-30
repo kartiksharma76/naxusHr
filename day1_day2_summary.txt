@@ -1,0 +1,63 @@
+===========================================================
+NexusHR - Day 1 & Day 2 Progress and Challenges Report
+===========================================================
+
+[ DAY 1: PROJECT INITIALIZATION ]
+-----------------------------------------------------------
+Work Completed:
+1. Spring Boot Backend Setup:
+   - Initialized a Java 21, Spring Boot 3.3 project.
+   - Added core dependencies: Web, Data JPA, MySQL, Security, Validation, and Lombok.
+   - Created the enterprise-level package architecture (config, controller, service, repository, entity, dto, security, exception, websocket, ai, notification).
+   - Configured application.yml to connect to the local MySQL database.
+
+2. React Frontend Setup:
+   - Initialized a React frontend application using Vite (TypeScript template).
+   - Installed all required npm dependencies including Tailwind CSS v4, shadcn/ui requirements (lucide-react, clsx, tailwind-merge), framer-motion, react-router-dom, axios, recharts, and @tanstack/react-query.
+   - Configured Vite and index.css to use the new Tailwind CSS v4 setup.
+   - Created the frontend folder structure (components, pages, layouts, routes, api, hooks, redux, utils, lib).
+   - Frontend is intentionally kept as a separate independent project folder from the backend for modular development (as finalized during setup).
+
+
+[ DAY 2: DATABASE SCHEMA & ENTITIES ]
+-----------------------------------------------------------
+Work Completed:
+1. Created JPA Entities in Spring Boot mapping to MySQL tables:
+   - User (mapped to `users` table)
+   - Role (Enum for ADMIN, HR_MANAGER, EMPLOYEE)
+   - Employee (mapped to `employees` table)
+   - Department (mapped to `departments` table)
+   - Attendance & AttendanceStatus (mapped to `attendance` table)
+   - LeaveRequest, LeaveType, LeaveStatus (mapped to `leave_requests` table)
+   - Payroll & PayrollStatus (mapped to `payroll` table)
+   - PerformanceReview (mapped to `performance_reviews` table)
+   - Notification (mapped to `notifications` table)
+   - AIPrediction (mapped to `ai_predictions` table)
+
+2. Established Entity Relationships:
+   - One-to-One: User <-> Employee
+   - Many-to-One: Employee <-> Department
+   - Many-to-One: Employee <-> Attendance, LeaveRequest, Payroll, PerformanceReview, AIPrediction
+
+
+[ CHALLENGES FACED & RESOLVED ]
+-----------------------------------------------------------
+1. Lombok Circular References Risk (@Data):
+   - Challenge: Using `@Data` or `@ToString` in bidirectional JPA relationships (like User and Employee) often causes infinite recursion leading to StackOverflow errors when Hibernate tries to print the object.
+   - Solution: Instead of `@Data`, we explicitly used `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`, and `@Builder` annotations to avoid unintended `toString()` recursion.
+
+2. Lombok Builder Default Value Warning:
+   - Challenge: In the `Notification` entity, we initialized `isRead = false`. However, Lombok's `@Builder` ignores explicit initializations and throws a warning, which could lead to unexpected nulls or defaults if not handled.
+   - Solution: Added the `@Builder.Default` annotation right above the `isRead` field to force the builder to respect the default initialization value.
+
+3. Tailwind CSS v4 Integration:
+   - Challenge: Tailwind CSS v4 handles configuration differently than v3 (using `@tailwindcss/vite` plugin and direct `@import "tailwindcss";` in css instead of tailwind.config.js).
+   - Solution: Used the modern vite plugin setup approach instead of the legacy configuration to ensure the project is completely future-proof as per Day 1 requirements.
+
+4. Architecture Structural Decision (Frontend location):
+   - Challenge: Deciding whether to embed the React frontend directly into the Java `resources` folder (Monolithic approach) or keep it as an independent Vite project.
+   - Solution: After testing the monolithic `frontend-maven-plugin` approach, we decided to revert and keep the frontend as a completely independent standalone project folder to align with modern microservices/API-first architecture and developer convenience.
+
+===========================================================
+Status: Ready for Day 3 (Authentication & Security)
+===========================================================

@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: nexushr-db
+    environment:
+      MYSQL_DATABASE: nexushr
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - nexushr-network
+
+  backend:
+    build:
+      context: ./NexusHR-Backend
+      dockerfile: Dockerfile
+    container_name: nexushr-backend
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/nexushr?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    networks:
+      - nexushr-network
+
+  frontend:
+    build:
+      context: ./nexus-hr-frontend
+      dockerfile: Dockerfile
+    container_name: nexushr-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - nexushr-network
+
+volumes:
+  db-data:
+
+networks:
+  nexushr-network:
+    driver: bridge

@@ -1,0 +1,49 @@
+===========================================================
+NexusHR - Day 3 Detailed Report: Authentication & Security
+===========================================================
+
+## 1. Overview
+Day 3 focused entirely on building a robust, enterprise-grade authentication and authorization mechanism. NexusHR uses a stateless backend architecture, which means traditional HTTP sessions are disabled. Instead, we use JSON Web Tokens (JWT) for secure authentication. 
+
+## 2. Technical Stack Used
+- Java 21
+- Spring Boot 3.3
+- Spring Security 6
+- JJWT Library (0.11.5)
+
+## 3. Implementation Details
+
+### A. JWT Utilities (`JwtUtils`)
+A centralized component responsible for all token-related operations:
+- Generating tokens with a 24-hour expiration (`jwtExpirationMs`).
+- Signing tokens securely using the HMAC-SHA256 algorithm with a secret key.
+- Validating incoming tokens from API requests to ensure they haven't expired or been tampered with.
+
+### B. Spring Security Configuration (`SecurityConfig`)
+The backbone of our security layer. We configured the `SecurityFilterChain` to:
+- Disable CSRF (Cross-Site Request Forgery) as our APIs are stateless and don't rely on browser cookies.
+- Set the `SessionCreationPolicy` to `STATELESS`.
+- Expose the `/api/auth/**` endpoints to the public (permit all).
+- Lock down every other endpoint requiring authentication (`anyRequest().authenticated()`).
+- Register our `JwtAuthFilter` to run before the standard `UsernamePasswordAuthenticationFilter`.
+
+### C. Custom User Details
+To integrate Spring Security with our database:
+- `CustomUserDetails`: Implements Spring's `UserDetails` interface. Maps our custom `Role` enum to Spring's `GrantedAuthority` format (e.g., prefixing with "ROLE_").
+- `CustomUserDetailsService`: Fetches user data via `UserRepository.findByEmail` and throws a `UsernameNotFoundException` if the user does not exist.
+
+### D. Authentication Filter (`JwtAuthFilter`)
+A filter extending `OncePerRequestFilter`. For every incoming HTTP request, it:
+1. Extracts the token from the `Authorization: Bearer <token>` header.
+2. Validates the token using `JwtUtils`.
+3. Extracts the email, loads the user details, and populates the Spring `SecurityContextHolder`. This context is then used downstream by controllers to identify the currently logged-in user.
+
+### E. Controllers and Services
+- `AuthService`: Manages user registration logic, ensuring that duplicate emails are rejected. It also handles the authentication logic by invoking the `AuthenticationManager` and returning a newly generated JWT via the `AuthResponse` DTO.
+- `AuthController`: Provides REST APIs (`/api/auth/login` and `/api/auth/register`) for the React frontend to communicate with.
+
+## 4. Compilation Fix
+During implementation, an issue was encountered regarding `DaoAuthenticationProvider` in Spring Security 6. The `DaoAuthenticationProvider` constructor was strictly requiring the `UserDetailsService` dependency. The configuration was updated dynamically to satisfy this requirement and ensure the application compiled successfully (`mvn clean package -DskipTests`).
+
+## 5. Next Steps
+With the backend security layer complete, the next phase (Day 4) will involve creating the login/register UI in the React frontend and setting up Axios interceptors to attach the JWT token to all outbound API requests automatically.

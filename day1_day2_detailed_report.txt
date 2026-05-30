@@ -1,0 +1,59 @@
+===========================================================
+NEXUS HR - THE "WE COOKIN'" REPORT FOR DAY 1 & DAY 2 💀🔥
+===========================================================
+
+[ 1. PROJECT INITIALIZATION (DAY 1) - LET HIM COOK 🍳 ]
+-----------------------------------------------------------
+Tech Stack: Java 21 (Gigachad), Spring Boot 3.3 (GOAT), React, Vite (speed runs only), Tailwind CSS v4 (pure drip 🥶), MySQL (Boomer but reliable).
+
+Backend (Spring Boot):
+- Hit up Spring Initializr and it understood the assignment 💯.
+- Dependencies secured: web, data-jpa, security (no hackers allowed 🛑), lombok (less typing, more vibing), mysql-connector-j.
+- Organized the packages like a neat freak:
+  -> com.nexushr.controller (The Bouncers)
+  -> com.nexushr.service (The Brains)
+  -> com.nexushr.repository (The Hoarders)
+  -> com.nexushr.entity (The VIPs)
+  ... and the rest of the gang.
+
+Frontend (React + Vite):
+- Smashed that `create-vite` button. React goes brrrrr 🚀.
+- Installed the heavy artillery: react-router-dom, axios, framer-motion, @tanstack/react-query (W cache).
+- Equipped the new Tailwind CSS v4 drip. No config file, just vibes and `@import "tailwindcss";`.
+- Folder structure cleaner than my room: components, pages, layouts, etc.
+
+
+[ 2. DATABASE SCHEMA & ENTITIES (DAY 2) - IT AIN'T MUCH BUT IT'S HONEST WORK 👨‍🌾 ]
+-----------------------------------------------------------
+10 core JPA Entities summoned into MySQL:
+
+1. User & Role
+   - One-to-One mapping with Employee. Literal soulmates 🤝.
+
+2. Employee & Department
+   - Many-to-One. Corporate life at its finest 🏢.
+
+3. Attendance & AttendanceStatus
+   - Check-in, check-out. HR is always watching 👀. 
+
+4. LeaveRequest
+   - "Boss I have a stomach ache" status: PENDING -> APPROVED 🏖️.
+
+5. Payroll 
+   - Show me the money 💰 (Minus taxes because government takes the L).
+
+6. PerformanceReview
+   - KPI go brrrr. 5-star ratings only ⭐.
+
+7. Notification
+   - "U up?" but from HR 📱.
+
+8. AIPrediction
+   - The AI knows you're burning out before you do. Skynet is here 🤖.
+
+
+[ KEY DECISIONS & FIXES - BIG BRAIN TIME 🧠 ]
+-----------------------------------------------------------
+- Lombok `@Data` was causing infinite recursion (StackOverflow said NOPE 🛑). Fixed it with `@Getter` and `@Setter`. Modern problems require modern solutions.
+- `@Builder` was acting sus and ignoring default values for `isRead = false`. Slapped a `@Builder.Default` on it. Outstanding move. 
+- Frontend is chilling in its own folder because Microservices energy > Monolith boomer energy 💅.
